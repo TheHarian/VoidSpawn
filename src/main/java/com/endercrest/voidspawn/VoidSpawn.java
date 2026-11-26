@@ -4,7 +4,6 @@ import java.util.logging.Level;
 
 import com.endercrest.voidspawn.commands.VoidSpawnTabCompleter;
 import com.endercrest.voidspawn.utils.MessageUtil;
-import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.PluginManager;
@@ -23,10 +22,6 @@ public class VoidSpawn extends JavaPlugin {
             log("&cERROR: or use an unsupported version of VoidSpawn");
             Bukkit.getPluginManager().disablePlugin(this);
             return;
-        }
-
-        if (!this.getDescription().getVersion().contains("SNAPSHOT")) {
-            Metrics metrics = new Metrics(this, 3514);
         }
 
         loadConfiguration();

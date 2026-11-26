@@ -15,10 +15,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class OptionCommand implements SubCommand {
-    private static final List<String> actionOptions = new ArrayList<>() {{
-       add("clear");
-       add("set");
-    }};
+    private static final List<String> actionOptions = Arrays.asList("clear", "set");
 
     @Override
     public boolean onCommand(Player p, String[] args) {
@@ -53,12 +50,12 @@ public class OptionCommand implements SubCommand {
         }
 
         switch (args[1].toLowerCase()) {
-            case "clear" -> {
+            case "clear": {
                 option.setValue(world, (String) null);
                 p.sendMessage(MessageUtil.colorize(String.format("%sOption '&6%s&f' cleared.", VoidSpawn.prefix, optionName)));
                 return true;
             }
-            case "set" -> {
+            case "set": {
                 if (args.length == 3) {
                     p.sendMessage(MessageUtil.colorize(VoidSpawn.prefix + option.getDescription()));
                     return true;
